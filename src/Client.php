@@ -66,10 +66,12 @@ class Client {
 		return $this->graphqlData((string) file_get_contents(__DIR__ . '/introspection.graphql'));
 	}
 
-	public function getGraphqlPerson(string $id) : ?Person {
-		$data = $this->graphqlData((string) file_get_contents(__DIR__ . '/name.graphql'), [
-			'nameId' => $id,
-		]);
+	public function getGraphqlPerson(string $id, ?Limit $limit = null) : ?Person {
+		$vars = ['nameId' => $id];
+		if ($limit) {
+			$vars['numCredits'] = $limit->limit;
+		}
+		$data = $this->graphqlData((string) file_get_contents(__DIR__ . '/name.graphql'), $vars);
 
 		if (empty($data['data']['name']['nameText']['text'])) {
 			return null;

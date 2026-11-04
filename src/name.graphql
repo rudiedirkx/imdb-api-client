@@ -1,4 +1,4 @@
-query GetName($nameId: ID!, $numCredits : Int = 20) {
+query GetName($nameId: ID!, $numCredits : Int = 40) {
 	name(id: $nameId) {
 		id
 		nameText {
@@ -92,6 +92,7 @@ fragment TitleDetails on Title {
 	}
 	userRating {
 		value
+		date
 	}
 	ratingsSummary {
 		aggregateRating
