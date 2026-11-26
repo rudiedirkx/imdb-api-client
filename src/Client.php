@@ -671,6 +671,7 @@ class Client {
 			'headers' => [
 				'Content-type' => 'application/json',
 				'Accept' => 'application/graphql+json, application/json',
+				'X-imdb-client-name' => 'imdb-web-next',
 			],
 			'json' => $body,
 		]);
